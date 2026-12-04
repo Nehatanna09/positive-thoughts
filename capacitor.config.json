@@ -1,0 +1,9 @@
+{
+  "appId": "io.github.nehatanna09.positivethoughts",
+  "appName": "Positive Thoughts",
+  "webDir": "www",
+  "backgroundColor": "#fbf7ff",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto"
+  }
+}

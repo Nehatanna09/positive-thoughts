@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Positive Thoughts</string>
+    <string name="title_activity_main">Positive Thoughts</string>
+    <string name="package_name">io.github.nehatanna09.positivethoughts</string>
+    <string name="custom_url_scheme">io.github.nehatanna09.positivethoughts</string>
+</resources>

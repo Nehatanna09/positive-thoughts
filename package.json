@@ -1,0 +1,18 @@
+{
+  "name": "positive-thoughts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Positive Thoughts: daily thoughts, news, reading, calm games and business ideas, as an Android app.",
+  "scripts": {
+    "sync": "cap sync android",
+    "icons": "capacitor-assets generate --android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11"
+  }
+}
