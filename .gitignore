@@ -1,2 +1,6 @@
 node_modules/
 .DS_Store
+
+# Signing keys must never be committed
+*.keystore
+*.jks

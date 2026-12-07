@@ -17,20 +17,20 @@ android {
         }
     }
     signingConfigs {
-        // A fixed key so each new APK installs over the old one and keeps your saved data.
-        shared {
-            storeFile file('app-signing.keystore')
-            storePassword 'positive123'
-            keyAlias 'positive'
-            keyPassword 'positive123'
+        // The release key is kept in GitHub secrets, never in this repository.
+        release {
+            def ks = System.getenv("SIGNING_KEYSTORE")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("SIGNING_PASSWORD")
+                keyAlias "release"
+                keyPassword System.getenv("SIGNING_PASSWORD")
+            }
         }
     }
     buildTypes {
-        debug {
-            signingConfig signingConfigs.shared
-        }
         release {
-            signingConfig signingConfigs.shared
+            signingConfig System.getenv("SIGNING_KEYSTORE") ? signingConfigs.release : null
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

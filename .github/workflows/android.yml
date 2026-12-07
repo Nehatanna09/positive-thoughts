@@ -35,14 +35,33 @@ jobs:
       - name: Copy the app into the Android project
         run: npx cap sync android
 
-      - name: Build the APK
+      - name: Unpack the private signing key
+        env:
+          KEY_B64: ${{ secrets.SIGNING_KEY_BASE64 }}
+        run: |
+          if [ -z "$KEY_B64" ]; then
+            echo "::error::Add the SIGNING_KEY_BASE64 and SIGNING_PASSWORD secrets under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
+      - name: Build the signed release APK
         working-directory: android
+        env:
+          SIGNING_KEYSTORE: ${{ runner.temp }}/release.keystore
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Check the APK is signed with the private key
+        run: |
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$APKSIGNER" verify --print-certs android/app/build/outputs/apk/release/app-release.apk | grep -i "certificate DN"
+          rm -f "$RUNNER_TEMP/release.keystore"
 
       - name: Name the APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk PositiveThoughts.apk
+        run: cp android/app/build/outputs/apk/release/app-release.apk PositiveThoughts.apk
 
       - name: Keep the APK with this run
         uses: actions/upload-artifact@v4

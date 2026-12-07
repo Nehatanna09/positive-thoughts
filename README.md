@@ -29,7 +29,12 @@ The copy built into the app is used when there is no internet.
 - `assets/` holds the icon and splash images; `npm run icons` regenerates them.
 - `.github/workflows/android.yml` builds the APK and publishes it as a release.
 
-The signing key in `android/app/app-signing.keystore` is a personal key kept in
-the repository so that every build can update the last one. It is fine for
-installing on your own phones, but create a private key stored in GitHub
-secrets before publishing to the Play Store.
+## Signing and safety
+
+The app asks Android for one permission only: internet access. It cannot read
+contacts, photos, files, messages, location, camera or microphone.
+
+Releases are signed with a private key that is kept in this repository's GitHub
+secrets (`SIGNING_KEY_BASE64` and `SIGNING_PASSWORD`), never in the code, so
+nobody else can make an update that installs over your copy. Keep your own
+backup of that key: without it, a new build cannot update the installed app.
