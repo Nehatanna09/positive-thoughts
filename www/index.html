@@ -210,11 +210,11 @@ nav.tabs a[aria-current=page]{color:var(--ink);background:var(--lilac)}
   </section>
 
   <section class="screen" id="manga">
-    <p class="sub">Four-panel manga with Kai (spiky hair), Mochi (hair buns) and Yuki. Original stories made for this app. Read right to left, starting at panel 1.</p>
+    <p class="sub">Ten original four-panel episodes with Kai (spiky hair), Mochi (hair buns) and Yuki, made just for this app. Read right to left, starting at panel 1.</p>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="tone" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1.1" fill="#111"/></pattern><pattern id="tone2" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#fff"/><circle cx="2" cy="2" r="1.5" fill="#111"/></pattern></defs></svg>
     <div id="strips"></div>
-    <h2 style="margin-top:28px">Feel-good manga to read</h2>
-    <p class="sub">Popular uplifting series. Find them at a bookshop, library, or official apps such as <a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener" style="color:var(--ink)">MANGA Plus</a>.</p>
+    <h2 style="margin-top:28px">Feel-good series to look for</h2>
+    <p class="sub">Popular uplifting series by other artists, for when you want more. Find them at a bookshop, library, or official apps such as <a href="https://mangaplus.shueisha.co.jp/" target="_blank" rel="noopener" style="color:var(--ink)">MANGA Plus</a>.</p>
     <ul class="manga" id="mangalist"></ul>
   </section>
 
@@ -384,6 +384,11 @@ const sparkle=(x,y)=>`<path d="M${x} ${y-9} L${x+2} ${y-2} L${x+9} ${y} L${x+2} 
 const rain=Array.from({length:16},(_,i)=>`<path d="M${6+i*13} ${48+(i%4)*16} l-6 14" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/>`).join('');
 const mount=`<path d="M6 150 L100 70 L194 150Z" fill="url(#tone)" stroke="${INK}" stroke-width="2.5"/><path d="M82 85 L100 70 L118 85 L108 82 L100 89 L92 82Z" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`;
 const paper=`<g transform="translate(112 128) rotate(-12)"><rect x="-13" y="-16" width="26" height="32" fill="#fff" stroke="${INK}" stroke-width="2"/><text x="0" y="6" text-anchor="middle" font-family="'Dela Gothic One',sans-serif" font-size="16" fill="${INK}">0</text></g>`;
+const bed=`<rect x="20" y="118" width="160" height="22" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.5"/><rect x="24" y="104" width="44" height="18" rx="8" fill="url(#tone)" stroke="${INK}" stroke-width="2"/><path d="M20 140 v10 M180 140 v10" stroke="${INK}" stroke-width="3"/>`;
+const books=`<g stroke="${INK}" stroke-width="2"><rect x="112" y="136" width="30" height="10" fill="#fff" transform="rotate(-12 127 141)"/><rect x="128" y="138" width="34" height="9" fill="url(#tone)"/><rect x="150" y="130" width="28" height="10" fill="#fff" transform="rotate(14 164 135)"/></g>`;
+const heart=(x,y)=>`<path d="M${x} ${y+14} C${x-14} ${y+4} ${x-12} ${y-8} ${x-4} ${y-8} C${x} ${y-8} ${x} ${y-4} ${x} ${y-2} C${x} ${y-4} ${x} ${y-8} ${x+4} ${y-8} C${x+12} ${y-8} ${x+14} ${y+4} ${x} ${y+14}Z" fill="#fff" stroke="${INK}" stroke-width="2"/>`;
+const easel=`<g stroke="${INK}" stroke-width="2.5" fill="none"><path d="M140 148 L152 70 L164 148 M146 120 h12"/></g><rect x="124" y="66" width="58" height="46" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M132 100 q10 -20 20 -4 q8 -14 22 -2" stroke="${INK}" stroke-width="2" fill="none"/><circle cx="168" cy="78" r="5" fill="url(#tone2)" stroke="${INK}" stroke-width="1.5"/>`;
+const sun=`<circle cx="176" cy="40" r="14" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M176 18 v-6 M154 40 h-6 M160 24 l-4 -4 M192 24 l4 -4" stroke="${INK}" stroke-width="2"/>`;
 const STRIPS=[
  {t:'Episode 1 · テスト · The test',p:[
   ['I failed my maths test…',gloom+ground+K(65,'sad')+M(155,'plain')+paper+sfx(96,82,'ガーン',-10,17)],
@@ -404,7 +409,37 @@ const STRIPS=[
   ['',ground+K(35,'plain',100,.8)+M(85,'plain',100,.8)+`<rect x="128" y="0" width="72" height="160" fill="url(#tone)" opacity=".6"/>`+Y(165,'sad',100,.8)+sfx(140,40,'ぽつん',0,15)],
   ['Hi! Want to sit with us?',ground+M(32,'happy',100,.8)+K(90,'happy',100,.8)+Y(162,'wow',100,.8)+sfx(134,156,'ドキッ',-10,13)],
   ['Really? Thank you!',speed(140,100)+ground+K(60,'happy')+Y(142,'happy')+sparkle(186,80)],
-  ["Kindness is free, but it's worth a lot.",ground+K(40,'happy',100,.8)+M(100,'happy',100,.8)+Y(160,'happy',100,.8)+sparkle(70,64)+sparkle(130,64)]]}
+  ["Kindness is free, but it's worth a lot.",ground+K(40,'happy',100,.8)+M(100,'happy',100,.8)+Y(160,'happy',100,.8)+sparkle(70,64)+sparkle(130,64)]]},
+ {t:'Episode 5 · 朝 · Morning',p:[
+  ['Five more minutes…',gloom+bed+K(70,'plain',112,.75)+sfx(120,60,'ぐー',0,18)],
+  ['Your goal starts today, remember?',ground+M(100,'happy')],
+  ['Today?! Right!',speed(100,100)+ground+K(100,'wow')+sfx(20,150,'ハッ',-8,18)],
+  ["Let's go!",speed(30,100)+ground+K(80,'happy')+M(150,'happy',100,.8)+sfx(16,60,'ダッ',-10,20)]]},
+ {t:'Episode 6 · ありがとう · Thank you',p:[
+  ['Oh no, my books!',ground+books+Y(70,'sad')+sfx(130,60,'バサッ',-6,18)],
+  ['Let me help!',ground+books+K(60,'happy')+Y(145,'wow')],
+  ['Thank you, Kai!',ground+K(60,'happy')+Y(140,'happy')+sparkle(100,50)],
+  ['Kindness spreads.',ground+M(40,'happy',100,.8)+K(100,'happy',100,.8)+Y(160,'happy',100,.8)+heart(100,46)]]},
+ {t:'Episode 7 · 比べない · No comparing',p:[
+  ['Everyone is better than me…',gloom+ground+K(100,'sad')+sfx(14,46,'ずーん',0,16)],
+  ['Are you better than you were yesterday?',ground+K(55,'plain')+M(145,'plain')],
+  ['…A little, yes.',ground+K(70,'plain')+M(145,'happy')],
+  ["That's the only race that counts!",speed(100,100)+ground+K(65,'happy')+M(140,'happy')+sparkle(20,80)+sparkle(184,80)]]},
+ {t:'Episode 8 · 転んでも · Falling down',p:[
+  ['Whoa!',speed(100,90)+ground+K(100,'wow',100,.85)+sfx(130,150,'ドテッ',-10,20)],
+  ['Ow… I fell in front of everyone.',gloom+ground+K(100,'sad',118,.85)],
+  ['Get up. We are here.',ground+M(45,'happy')+Y(155,'happy')+K(100,'plain',122,.7)],
+  ['Falling is part of learning to run.',ground+K(40,'happy',100,.8)+M(100,'happy',100,.8)+Y(160,'happy',100,.8)+sparkle(100,40)]]},
+ {t:'Episode 9 · 夢 · Dreams',p:[
+  ['I want to be an artist one day.',ground+Y(70,'plain')+easel],
+  ['Then draw something every day!',ground+K(60,'wow')+Y(150,'happy',100,.85)],
+  ['',ground+Y(70,'happy')+easel+sfx(10,40,'カキカキ',0,16)],
+  ['One drawing at a time.',speed(130,90)+ground+Y(70,'happy')+easel+sparkle(150,40)+sparkle(186,70)]]},
+ {t:'Episode 10 · 休む · Rest',p:[
+  ['So much to do… I am so tired.',gloom+ground+M(100,'sad')+sfx(10,44,'ヘトヘト',0,15)],
+  ['When did you last take a break?',ground+K(55,'plain')+M(145,'sad')],
+  ['…A little nap, then?',sun+ground+M(100,'happy')],
+  ['Rest is part of the work, too.',sun+ground+M(70,'happy')+K(140,'happy',100,.8)+sparkle(30,60)]]}
 ];
 $('#strips').innerHTML=STRIPS.map(s=>`<div class="strip"><h3>${esc(s.t)}</h3><div class="panels">${s.p.map(([say,sc],i)=>`<div class="panel4" role="img" aria-label="Panel ${i+1}${say?': '+esc(say):''}"><svg viewBox="0 0 200 160" aria-hidden="true">${sc}</svg>${say?`<div class="bubble">${esc(say)}</div>`:''}<span class="no">${i+1}</span></div>`).join('')}</div></div>`).join('');
 const MANGA=[['Haikyu!!','Haruichi Furudate','A short volleyball player refuses to give up and finds a team that believes in him.'],['Yotsuba&!','Kiyohiko Azuma','A cheerful five-year-old finds wonder in ordinary days. Pure happiness.'],['Barakamon','Satsuki Yoshino','A stressed calligrapher moves to a small island and learns to relax and enjoy life.'],['A Silent Voice','Yoshitoki Oima','A former bully tries to make amends. A moving story about kindness and second chances.'],['Silver Spoon','Hiromu Arakawa','A city student at a farming school slowly discovers what he really wants from life.'],['My Hero Academia','Kohei Horikoshi','A boy born without powers works hard to become a hero anyway.']];
